@@ -23,3 +23,11 @@ router.get("/:id/communities", requireAuth, getUserCommunities);
 // --- 2. ADD THIS NEW ROUTE HERE ---
 // Get events the user has joined
 router.get("/:id/events/joined", requireAuth, getJoinedEvents);
+// ----------------------------------
+
+// Generic user routes
+router.get("/:id", requireAuth, getUserById);
+router.put("/:id", requireAuth, updateUser);
+router.delete("/:id", requireAuth, requireAdmin, deleteUser);
+
+export default router;
