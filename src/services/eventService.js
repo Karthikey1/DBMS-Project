@@ -22,3 +22,14 @@ export const eventService = {
       throw new Error(errorMessage || 'Failed to fetch events')
     }
   },
+
+  // Create event
+  createEvent: async (eventData) => {
+    try {
+      const response = await api.post('/event', eventData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to create event')
+    }
+  },
