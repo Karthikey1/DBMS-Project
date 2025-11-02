@@ -23,3 +23,13 @@ router.get("/:id/posts", getCommunityPosts);
 router.get("/:id/events", getCommunityEvents);
 router.get("/:id/members", getCommunityMembers);
 
+// Update community (creator or admin)
+router.put("/:id", requireAuth, updateCommunity);
+
+// Delete community (protected - only creator can delete)
+router.delete("/:id", requireAuth, deleteCommunity);
+
+// Generic community route (must come last to avoid matching more specific routes)
+router.get("/:id", getCommunityById);
+
+export default router;
