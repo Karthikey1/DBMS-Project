@@ -1,0 +1,19 @@
+import dotenv from "dotenv";
+dotenv.config(); // Load environment variables
+
+import { pool } from "../config/db.js";
+
+const ADMIN_USER_IDS = process.env.ADMIN_USER_IDS ? process.env.ADMIN_USER_IDS.split(',').map(id => parseInt(id.trim(), 10)) : [1]; // Default to [1] if not set
+
+/**
+ * Lightweight demo auth middleware.
+ * Requires an explicit user identifier from headers/query/body.
+ */
+export const requireAuth = (req, res, next) => {
+  const candidates = [
+    req.headers["x-user-id"],
+    req.headers["user-id"],
+    req.body?.user_id,
+    req.body?.userId,
+    req.query?.user_id,
+    req.query?.userId
