@@ -8,3 +8,27 @@ import Dashboard from './pages/Dashboard'
 import CommunityDetail from './pages/CommunityDetail'
 import Events from './pages/Events'
 import Profile from './pages/Profile'
+import Admin from './pages/Admin'
+
+import LoadingSpinner from './components/common/LoadingSpinner'
+import './styles/index.css'
+
+// Protected Route component for authenticated users
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth()
+  
+  if (loading) {
+    return <LoadingSpinner />
+  }
+  
+  return isAuthenticated ? children : <Navigate to="/" />
+}
+
+// Admin Route component for admin users
+const AdminRoute = ({ children }) => {
+  const { isAuthenticated, isAdmin, loading } = useAuth()
+
+  if (loading) {
+    return <LoadingSpinner />
+  }
+
