@@ -17,3 +17,9 @@ export const requireAuth = (req, res, next) => {
     req.body?.userId,
     req.query?.user_id,
     req.query?.userId
+  ];
+
+  const parsedId = candidates
+    .map((value) => {
+      if (value === undefined || value === null || value === "") return null;
+      const parsed = parseInt(value, 10);
