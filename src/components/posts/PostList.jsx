@@ -11,3 +11,8 @@ const PostList = ({ posts, onDeletePost }) => {
     )
   }
 
+  return (
+    <div className="post-list">
+      {posts.map(post => (
+        <PostCard 
+          key={post.post_id} 
