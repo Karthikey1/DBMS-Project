@@ -32,3 +32,28 @@ const AdminRoute = ({ children }) => {
     return <LoadingSpinner />
   }
 
+  return isAuthenticated && isAdmin ? children : <Navigate to="/dashboard" />
+}
+
+function AppContent() {
+  const { loading } = useAuth()
+
+  if (loading) {
+    return <LoadingSpinner />
+  }
+
+  return (
+    <div className="app">
+      <Header />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
