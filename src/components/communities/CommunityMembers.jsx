@@ -7,3 +7,11 @@ const CommunityMembers = ({ communityId }) => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    loadMembers()
+  }, [communityId])
+
+  const loadMembers = async () => {
+    try {
+      setLoading(true)
+      const membersData = await communityService.getCommunityMembers(communityId)
+      setMembers(membersData)
