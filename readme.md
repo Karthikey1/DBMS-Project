@@ -1,0 +1,20 @@
+# Community Connect - Full Stack Application
+
+## 🌟 Project Overview
+
+Community Connect is a social platform designed to help individuals who have moved away from their hometowns for work or education stay connected with their cultural roots. The platform enables users to find and join communities based on cultural, regional, or linguistic backgrounds, organize cultural events, share local recipes, and interact through a dedicated social feed.
+
+### 🎯 Key Features
+- **Community Management**: Create, join, and manage cultural communities
+- **Social Feed**: Share posts and experiences within communities
+- **Event Management**: Organize and participate in cultural events
+- **User Profiles**: Personalized user profiles with hometown information
+- **Admin Dashboard**: Comprehensive data management interface
+
+## 🏗️ Project Structure
+
+### Frontend (React)
+```
+community-connect/
+├── public/
+│   └── index.html
