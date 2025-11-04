@@ -23,3 +23,26 @@ export const requireAuth = (req, res, next) => {
     .map((value) => {
       if (value === undefined || value === null || value === "") return null;
       const parsed = parseInt(value, 10);
+      return Number.isNaN(parsed) ? null : parsed;
+    })
+    .find((value) => value !== null);
+
+  if (parsedId === null || parsedId === undefined) {
+    return res.status(401).json({
+      message: "Unauthorized",
+      error: "Missing user identifier. Include x-user-id header or user_id in the request."
+    });
+  }
+
+  req.userId = parsedId;
+  req.isAdmin = ADMIN_USER_IDS.includes(req.userId);
+  next();
+};
+
+export const requireAdmin = (req, res, next) => {
+  // Now relies on req.isAdmin being set by requireAuth
+  if (req.isAdmin) {
+    next();
+  } else {
+    res.status(403).json({ 
+      message: "Forbidden",
