@@ -18,3 +18,13 @@ Community Connect is a social platform designed to help individuals who have mov
 community-connect/
 ├── public/
 │   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── common/          # Reusable UI components
+│   │   ├── auth/           # Authentication components
+│   │   ├── communities/    # Community-related components
+│   │   ├── posts/          # Post management components
+│   │   └── events/         # Event management components
+│   ├── pages/              # Main application pages
+│   ├── context/            # React context for state management
+│   ├── services/           # API service layers
