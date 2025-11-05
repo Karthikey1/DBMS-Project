@@ -12,3 +12,9 @@ const Header = () => {
     navigate('/')
   }
 
+  return (
+    <header className="header">
+      <div className="container">
+        <div className="logo">
+          <Link to="/">
+            <h2>Community Connect</h2>
