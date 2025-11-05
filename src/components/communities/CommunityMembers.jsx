@@ -15,3 +15,8 @@ const CommunityMembers = ({ communityId }) => {
       setLoading(true)
       const membersData = await communityService.getCommunityMembers(communityId)
       setMembers(membersData)
+    } catch (error) {
+      console.error('Error loading members:', error)
+    } finally {
+      setLoading(false)
+    }
