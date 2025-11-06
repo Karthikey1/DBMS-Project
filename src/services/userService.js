@@ -10,3 +10,8 @@ export const userService = {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
       throw new Error(errorMessage || 'Failed to fetch users')
     }
+  },
+
+  // Get user by ID
+  getUserById: async (id) => {
+    try {
