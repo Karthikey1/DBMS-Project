@@ -57,3 +57,13 @@ function AppContent() {
             } 
           />
           <Route 
+            path="/community/:id" 
+            element={
+              <ProtectedRoute>
+                <CommunityDetail />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/events" 
+            element={
