@@ -8,3 +8,13 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 export const AuthContext = createContext()
 
 // 2. Export the Custom Hook
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};
+
+// 3. Export the Provider
+export const AuthProvider = ({ children }) => {
