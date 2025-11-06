@@ -33,3 +33,20 @@ export const eventService = {
       throw new Error(errorMessage || 'Failed to create event')
     }
   },
+
+  // Update event
+  updateEvent: async (id, eventData) => {
+    try {
+      const response = await api.put(`/event/${id}`, eventData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to update event')
+    }
+  },
+
+  // Delete event
+  deleteEvent: async (id, userId) => {
+    try {
+      // user_id will be automatically added by API interceptor to query params
+      const response = await api.delete(`/event/${id}`, {
