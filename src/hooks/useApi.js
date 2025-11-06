@@ -20,3 +20,27 @@ export const useApi = (apiCall, dependencies = []) => {
         if (mounted) {
           setError(err.message)
         }
+      } finally {
+        if (mounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    fetchData()
+
+    return () => {
+      mounted = false
+    }
+  }, dependencies)
+
+  return { data, loading, error, refetch: () => {
+    const fetchData = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+        const result = await apiCall()
+        setData(result)
+      } catch (err) {
+        setError(err.message)
+      } finally {
