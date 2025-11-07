@@ -7,3 +7,22 @@ import CommunityList from '../components/communities/CommunityList'
 import CreateCommunityForm from '../components/communities/CreateCommunityForm'
 import EventList from '../components/events/EventList'
 import PostList from '../components/posts/PostList'
+import CreatePostForm from '../components/posts/CreatePostForm'
+import LoadingSpinner from '../components/common/LoadingSpinner'
+
+const Dashboard = () => {
+  const { user } = useAuth()
+  const [myCommunities, setMyCommunities] = useState([])
+  const [allCommunities, setAllCommunities] = useState([])
+  const [myEvents, setMyEvents] = useState([])
+  const [allEvents, setAllEvents] = useState([])
+  const [myPosts, setMyPosts] = useState([])
+  const [allPosts, setAllPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [showCreateForm, setShowCreateForm] = useState(false)
+  const [showCreatePostForm, setShowCreatePostForm] = useState(false)
+  const [activeTab, setActiveTab] = useState('explore-communities')
+
+  const loadDashboardData = async () => {
+    try {
+      setLoading(true);
