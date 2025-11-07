@@ -50,3 +50,16 @@ export const eventService = {
     try {
       // user_id will be automatically added by API interceptor to query params
       const response = await api.delete(`/event/${id}`, {
+        params: { user_id: userId }
+      })
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to delete event')
+    }
+  },
+
+  // Join event
+  joinEvent: async (eventId, userId) => {
+    try {
+      const response = await api.post(`/event/${eventId}/join`, { user_id: userId })
