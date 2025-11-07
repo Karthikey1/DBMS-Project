@@ -18,3 +18,28 @@ export const useAuth = () => {
 
 // 3. Export the Provider
 export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [token, setToken] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Helper function to clear all session data, memoized for stability
+  const clearSession = useCallback(() => {
+    setUser(null);
+    setIsAdmin(false);
+    setToken(null);
+    localStorage.removeItem('user');
+    localStorage.removeItem('isAdmin');
+    localStorage.removeItem('token');
+    console.log("Session cleared.");
+  }, []);
+
+  // --- Session Initialization (Effect) ---
+  useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    const storedIsAdmin = localStorage.getItem('isAdmin');
+    const storedToken = localStorage.getItem('token');
+
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser);
