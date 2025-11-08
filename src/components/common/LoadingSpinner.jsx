@@ -5,3 +5,11 @@ const LoadingSpinner = ({ size = 'medium', text = 'Loading...' }) => {
     small: 'spinner-small',
     medium: 'spinner-medium',
     large: 'spinner-large'
+  }[size]
+
+  return (
+    <div className="loading-container">
+      <div className={`spinner ${sizeClass}`}></div>
+      {text && <p className="loading-text">{text}</p>}
+    </div>
+  )
