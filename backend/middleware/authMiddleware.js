@@ -62,3 +62,9 @@ export const checkOwnership = async (req, res, next) => {
 
     if (!resourceType) {
       return res.status(500).json({ 
+        message: "Server error",
+        error: "Resource type not specified"
+      });
+    }
+
+    let ownerId = null;
