@@ -20,3 +20,17 @@ const CommunityMembers = ({ communityId }) => {
     } finally {
       setLoading(false)
     }
+  }
+
+  if (loading) {
+    return <LoadingSpinner />
+  }
+
+  return (
+    <div className="community-members">
+      <h3>Community Members ({members.length})</h3>
+      
+      {members.length === 0 ? (
+        <div className="empty-state">
+          <p>No members found in this community.</p>
+        </div>
