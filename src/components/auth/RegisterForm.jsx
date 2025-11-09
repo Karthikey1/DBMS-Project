@@ -18,3 +18,28 @@ const RegisterForm = () => {
 
   const handleChange = (e) => {
     setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setError('')
+
+    const result = await register(formData)
+    if (result.success) {
+      const loginResult = await login(formData.email, formData.password)
+      if (loginResult.success) {
+        navigate('/dashboard')
+      } else {
+        navigate('/')
+      }
+    } else {
+      setError(result.error || 'Registration failed')
+    }
+    setLoading(false)
+  }
+
+  return (
