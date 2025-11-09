@@ -46,3 +46,19 @@ export const requireAdmin = (req, res, next) => {
   } else {
     res.status(403).json({ 
       message: "Forbidden",
+      error: "You do not have permission to perform this action. Admin role required."
+    });
+  }
+};
+
+/**
+ * Check if user is the owner of a resource
+ */
+export const checkOwnership = async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const resourceId = req.params.id;
+    const resourceType = req.resourceType; // Set by route handler
+
+    if (!resourceType) {
+      return res.status(500).json({ 
