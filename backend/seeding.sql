@@ -8,3 +8,21 @@ INSERT INTO user (uname, email, password, birth_date, phone_numbers, home_town) 
 
 -- Communities
 INSERT INTO community (cname, description, user_id) VALUES
+('React Developers', 'A community for React developers to share knowledge and best practices.', 1),
+('Node.js Enthusiasts', 'A group for developers passionate about Node.js and its ecosystem.', 2),
+('Design Thinkers', 'A place for designers to discuss and collaborate on design thinking principles.', 3);
+
+-- Members
+INSERT INTO members (user_id, community_id, role) VALUES
+(1, 1, 'admin'),
+(2, 1, 'member'),
+(3, 1, 'member'),
+(2, 2, 'admin'),
+(1, 2, 'member'),
+(4, 2, 'member'),
+(3, 3, 'admin'),
+(1, 3, 'member'),
+(5, 3, 'moderator'),
+(4, 1, 'moderator');
+
+-- Posts
