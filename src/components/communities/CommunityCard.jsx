@@ -18,3 +18,13 @@ const CommunityCard = ({
         {isMember && (
           <span className="member-badge">Member</span>
         )}
+      </div>
+      
+      <p className="community-description">
+        {community.description}
+      </p>
+
+      <div className="community-meta">
+        <span>Created by: {community.creator_name || 'Admin'}</span>
+        <span>Members: {community.member_count || 0}</span>
+      </div>
