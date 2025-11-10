@@ -18,3 +18,7 @@ export const getNextSequentialId = async (tableName, columnName) => {
       break;
     }
   }
+
+  return nextId;
+};
+
