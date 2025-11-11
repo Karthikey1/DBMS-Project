@@ -33,3 +33,28 @@ export const loginUser = async (req, res) => {
   if (!email || !password) return res.status(400).json({ message: "Missing required fields", error: "Email and password are required" });
 
   try {
+    const [users] = await pool.query("SELECT * FROM user WHERE LOWER(email) = LOWER(?)", [email.trim()]);
+    if (users.length === 0) return res.status(401).json({ message: "Invalid credentials", error: "Email or password is incorrect" });
+
+    const user = users[0];
+    if (user.password !== password.trim()) return res.status(401).json({ message: "Invalid credentials", error: "Email or password is incorrect" });
+
+    const isAdmin = ADMIN_USER_IDS.includes(user.user_id);
+    const token = `demo-token-${user.user_id}-${Date.now()}`;
+    const { password: _, ...userWithoutPassword } = user;
+    
+    res.json({ success: true, user: userWithoutPassword, isAdmin: isAdmin, token: token });
+  } catch (err) {
+    console.error("Login error:", err);
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+export const createUser = async (req, res) => {
+  const { uname, email, password, birth_date, phone_numbers, home_town } = req.body;
+  if (!uname || !email || !password) return res.status(400).json({ message: "Missing fields" });
+
+  try {
+    const formattedBirthDate = formatDateForMySQL(birth_date);
+    const [result] = await pool.query(
+      "INSERT INTO user (uname, email, password, birth_date, phone_numbers, home_town) VALUES (?, ?, ?, ?, ?, ?)",
