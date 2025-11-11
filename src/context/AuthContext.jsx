@@ -43,3 +43,22 @@ export const AuthProvider = ({ children }) => {
     if (storedUser) {
       try {
         const parsedUser = JSON.parse(storedUser);
+        setUser(parsedUser);
+        setIsAdmin(storedIsAdmin === 'true');
+        setToken(storedToken || null);
+      } catch (error) {
+        console.error("Corrupted local storage. Clearing session.", error);
+        clearSession();
+      }
+    }
+    setLoading(false);
+  }, [clearSession]);
+
+  // --- Auth Actions (Memoized with useCallback) ---
+
+  const login = useCallback(async (email, password) => {
+    try {
+      const response = await userService.loginUser(email, password);
+      
+      if (response.success && response.user && response.token) {
+        // --- Successful Login Logic ---
