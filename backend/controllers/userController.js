@@ -58,3 +58,27 @@ export const createUser = async (req, res) => {
     const formattedBirthDate = formatDateForMySQL(birth_date);
     const [result] = await pool.query(
       "INSERT INTO user (uname, email, password, birth_date, phone_numbers, home_town) VALUES (?, ?, ?, ?, ?, ?)",
+      [uname.trim(), email.toLowerCase().trim(), password, formattedBirthDate, phone_numbers?.trim() || null, home_town?.trim() || null]
+    );
+    const [created] = await pool.query("SELECT * FROM user WHERE user_id = ?", [result.insertId]);
+    const { password: _, ...userWithoutPassword } = created[0];
+    res.status(201).json(userWithoutPassword);
+  } catch (err) {
+    if (err.code === 'ER_DUP_ENTRY') return res.status(409).json({ message: "Email already exists" });
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+export const updateUser = async (req, res) => {
+  const { id } = req.params;
+  const { uname, email, password, birth_date, phone_numbers, home_town } = req.body;
+  const requesterId = req.userId;
+  const isAdmin = req.isAdmin;
+
+  if (!isAdmin && requesterId !== parseInt(id, 10)) {
+    return res.status(403).json({
+      message: "Forbidden",
+      error: "You can only update your own profile"
+    });
+  }
+
