@@ -21,3 +21,15 @@ export const getUserById = async (req, res) => {
     const [rows] = await pool.query("SELECT * FROM user WHERE user_id = ?", [req.params.id]);
     if (rows.length === 0) return res.status(404).json({ message: "User not found" });
     const { password: _, ...userWithoutPassword } = rows[0];
+    res.json(userWithoutPassword);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+export const loginUser = async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) return res.status(400).json({ message: "Missing required fields", error: "Email and password are required" });
+
+  try {
