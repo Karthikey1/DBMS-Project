@@ -12,3 +12,22 @@ export const getAllEvents = async (req, res) => {
       ORDER BY e.event_date DESC;
     `);
     res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+// Create new event
+export const createEvent = async (req, res) => {
+  const { event_title, event_description, event_date, location, user_id, community_id } = req.body;
+  
+  // Validate required fields
+  if (!event_title || !event_date || !location || !user_id || !community_id) {
+    return res.status(400).json({ 
+      message: "Missing required fields",
+      error: "event_title, event_date, location, user_id, and community_id are required"
+    });
+  }
+
+  // Validate and sanitize input
