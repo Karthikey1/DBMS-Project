@@ -16,3 +16,12 @@ const PostList = ({ posts, onDeletePost }) => {
       {posts.map(post => (
         <PostCard 
           key={post.post_id} 
+          post={post} 
+          onDelete={onDeletePost}
+        />
+      ))}
+    </div>
+  )
+}
+
+export default PostList
