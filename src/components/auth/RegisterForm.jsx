@@ -54,3 +54,28 @@ const RegisterForm = () => {
         <label htmlFor="uname" className="form-label">
           Full Name
         </label>
+        <input
+          type="text"
+          id="uname"
+          name="uname"
+          className="form-input"
+          value={formData.uname}
+          onChange={handleChange}
+          required
+          placeholder="Enter your full name"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="email" className="form-label">
+          Email Address
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          className="form-input"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          placeholder="Enter your email"
