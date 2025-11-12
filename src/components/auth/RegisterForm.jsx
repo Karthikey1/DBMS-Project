@@ -43,3 +43,14 @@ const RegisterForm = () => {
   }
 
   return (
+    <form onSubmit={handleSubmit} className="auth-form">
+      {error && (
+        <div className="alert alert-error">
+          {error}
+        </div>
+      )}
+
+      <div className="form-group">
+        <label htmlFor="uname" className="form-label">
+          Full Name
+        </label>
