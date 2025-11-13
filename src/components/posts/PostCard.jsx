@@ -12,3 +12,22 @@ const PostCard = ({ post, onDelete }) => {
     ? post.content.substring(0, 150) + '...' 
     : post.content
 
+  const handleDelete = async () => {
+    if (!window.confirm('Are you sure you want to delete this post?')) {
+      return
+    }
+
+    if (!user || !user.user_id) {
+      alert('You must be logged in to delete posts')
+      return
+    }
+
+    setDeleting(true)
+    try {
+      await postService.deletePost(post.post_id, user.user_id)
+      // Call onDelete callback to refresh the parent component
+      if (onDelete) {
+        onDelete(post.post_id)
+      }
+      alert('Post deleted successfully')
+    } catch (error) {
