@@ -10,3 +10,22 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsive
 const Admin = () => {
   const [selectedView, setSelectedView] = useState('tables'); // 'tables' or 'analytics'
   const [selectedTable, setSelectedTable] = useState('users')
+  const [data, setData] = useState([])
+  const [analyticsData, setAnalyticsData] = useState(null);
+  const [loading, setLoading] = useState(false)
+  const [editingId, setEditingId] = useState(null)
+  const [editForm, setEditForm] = useState({})
+
+  const tables = [
+    { value: 'users', label: 'Users' },
+    { value: 'communities', label: 'Communities' },
+    { value: 'posts', label: 'Posts' },
+    { value: 'events', label: 'Events' }
+  ]
+
+  useEffect(() => {
+    if (selectedView === 'tables') {
+      loadTableData();
+    } else {
+      loadAnalyticsData();
+    }
