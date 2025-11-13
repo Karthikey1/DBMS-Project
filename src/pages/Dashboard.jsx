@@ -26,3 +26,20 @@ const Dashboard = () => {
   const loadDashboardData = async () => {
     try {
       setLoading(true);
+      // Fetch all public data
+      const [allComms, eventsData, postsData] = await Promise.all([
+        communityService.getAllCommunities(),
+        eventService.getAllEvents(),
+        postService.getAllPosts(),
+      ]);
+
+      setAllCommunities(allComms || []);
+      setAllEvents(eventsData || []);
+      setAllPosts(postsData || []);
+
+      // Fetch user-specific data only if the user is logged in
+      if (user) {
+        const [userCommunities, joinedEvents] = await Promise.all([
+          communityService.getUserCommunities(user.user_id),
+          eventService.getJoinedEvents(user.user_id),
+        ]);
