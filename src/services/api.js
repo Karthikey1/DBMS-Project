@@ -11,3 +11,17 @@ const api = axios.create({
   timeout: 10000,
 })
 
+// Request interceptor to add lightweight demo headers
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token') // Optional demo token
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+
+    const storedUser = localStorage.getItem('user')
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser)
+        if (parsedUser?.user_id) {
+          config.headers['x-user-id'] = parsedUser.user_id
