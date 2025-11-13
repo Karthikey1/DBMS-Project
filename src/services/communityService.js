@@ -25,3 +25,21 @@ export const communityService = {
 
   // Create new community
   createCommunity: async (communityData) => {
+    try {
+      const response = await api.post('/community', communityData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to create community')
+    }
+  },
+
+  // Update community
+  updateCommunity: async (id, communityData) => {
+    try {
+      const response = await api.put(`/community/${id}`, communityData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to update community')
+    }
