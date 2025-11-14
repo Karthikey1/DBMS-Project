@@ -28,3 +28,11 @@ community-connect/
 │   ├── pages/              # Main application pages
 │   ├── context/            # React context for state management
 │   ├── services/           # API service layers
+│   ├── hooks/              # Custom React hooks
+│   ├── utils/              # Utility functions and constants
+│   └── styles/             # CSS stylesheets
+└── configuration files
+```
+
+### Backend (Spring Boot - To be implemented)
+```
