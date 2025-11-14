@@ -27,3 +27,13 @@ export function formatDateForMySQL(date) {
     
     return `${year}-${month}-${day}`;
   } catch (error) {
+    console.error('Error formatting date:', error);
+    return null;
+  }
+}
+
+/**
+ * Convert MySQL DATE to ISO string for API responses
+ * @param {string|Date|null} date - MySQL DATE string
+ * @returns {string|null} - ISO string or null
+ */
