@@ -12,3 +12,13 @@ const CreatePostForm = ({ onClose, onSubmit, communities = [] }) => {
     communities.length > 0 ? communities[0].community_id : ''
   );
   const { user } = useAuth();
+
+  useEffect(() => {
+    if (communities.length > 0 && !selectedCommunityId) {
+      setSelectedCommunityId(communities[0].community_id);
+    }
+  }, [communities, selectedCommunityId]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    if (name === 'selectedCommunity') {
