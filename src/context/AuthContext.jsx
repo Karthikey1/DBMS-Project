@@ -62,3 +62,25 @@ export const AuthProvider = ({ children }) => {
       
       if (response.success && response.user && response.token) {
         // --- Successful Login Logic ---
+        setUser(response.user);
+        setIsAdmin(!!response.isAdmin); // Ensure isAdmin is a boolean
+        setToken(response.token);
+        
+        localStorage.setItem('user', JSON.stringify(response.user));
+        localStorage.setItem('isAdmin', response.isAdmin ? 'true' : 'false');
+        localStorage.setItem('token', response.token);
+        
+        return { success: true };
+      } else {
+        return { success: false, error: response.error || 'Login failed.' };
+      }
+    } catch (error) {
+      return { success: false, error: error.message || 'Login failed due to network error.' };
+    }
+  }, []); // Dependencies are empty, as login only relies on props (email, password)
+
+  const register = useCallback(async (userData) => {
+    try {
+      const newUser = await userService.createUser(userData);
+      
+      if (newUser && newUser.user_id) {
