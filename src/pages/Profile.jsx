@@ -28,3 +28,20 @@ const Profile = () => {
             userService.getUserById(user.user_id),
             communityService.getUserCommunities(user.user_id)
           ])
+          setUserData(userDetails)
+          setUserCommunities(communities)
+          setFormData(userDetails)
+        } catch (error) {
+          console.error('Error loading user data:', error)
+          setError(error.message || 'Failed to load user data')
+          // If user doesn't exist in database, show error
+          if (error.response?.status === 404) {
+            setError('User profile not found. Please contact support.')
+          }
+        }
+      } else {
+        setError('User information is missing. Please log in again.')
+      }
+    } catch (error) {
+      console.error('Error loading user data:', error)
+      setError(error.message || 'Failed to load user data')
