@@ -28,3 +28,23 @@ const CommunityCard = ({
         <span>Created by: {community.creator_name || 'Admin'}</span>
         <span>Members: {community.member_count || 0}</span>
       </div>
+
+      <div className="community-actions">
+        <Link 
+          to={`/community/${community.community_id}`}
+          className="btn btn-outline"
+        >
+          View Details
+        </Link>
+
+        {showJoinButton && !isMember && (
+          <button 
+            className="btn btn-primary"
+            onClick={() => onJoin(community.community_id)}
+          >
+            Join Community
+          </button>
+        )}
+
+        {isMember && (
+          <button 
