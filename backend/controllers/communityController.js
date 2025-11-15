@@ -46,3 +46,10 @@ export const createCommunity = async (req, res) => {
   if (!cname || !user_id) {
     return res.status(400).json({ 
       message: "Missing required fields",
+      error: "cname and user_id are required"
+    });
+  }
+
+  // Validate and sanitize input
+  const trimmedCname = cname.trim();
+  const trimmedDescription = description?.trim() || null;
