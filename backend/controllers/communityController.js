@@ -53,3 +53,9 @@ export const createCommunity = async (req, res) => {
   // Validate and sanitize input
   const trimmedCname = cname.trim();
   const trimmedDescription = description?.trim() || null;
+
+  if (trimmedCname.length === 0) {
+    return res.status(400).json({ 
+      message: "Invalid community name",
+      error: "Community name cannot be empty"
+    });
