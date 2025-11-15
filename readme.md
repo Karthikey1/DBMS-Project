@@ -57,3 +57,16 @@ backend/
 
 ### Installation
 1. Clone the repository
+2. Navigate to the frontend directory
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open http://localhost:3000 in your browser
+
+### Frontend Features
+- **Responsive Design**: Works on desktop and mobile devices
