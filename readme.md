@@ -36,3 +36,24 @@ community-connect/
 
 ### Backend (Spring Boot - To be implemented)
 ```
+backend/
+├── src/main/java/
+│   ├── controller/         # REST API controllers
+│   ├── service/           # Business logic layer
+│   ├── repository/        # Data access layer
+│   ├── entity/            # JPA entities
+│   ├── dto/               # Data transfer objects
+│   └── config/            # Configuration classes
+├── src/main/resources/
+│   └── application.properties
+└── pom.xml
+```
+
+## 🚀 Frontend Setup
+
+### Prerequisites
+- Node.js (version 14 or higher)
+- npm or yarn
+
+### Installation
+1. Clone the repository
