@@ -68,3 +68,23 @@ export const checkOwnership = async (req, res, next) => {
     }
 
     let ownerId = null;
+
+    switch (resourceType) {
+      case 'post':
+        const [postRows] = await pool.query(
+          "SELECT user_id FROM post WHERE post_id = ?",
+          [resourceId]
+        );
+        if (postRows.length === 0) {
+          return res.status(404).json({ message: "Post not found" });
+        }
+        ownerId = postRows[0].user_id;
+        break;
+
+      case 'event':
+        const [eventRows] = await pool.query(
+          "SELECT user_id FROM event WHERE event_id = ?",
+          [resourceId]
+        );
+        if (eventRows.length === 0) {
+          return res.status(404).json({ message: "Event not found" });
