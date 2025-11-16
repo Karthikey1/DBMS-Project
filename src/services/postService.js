@@ -12,3 +12,22 @@ export const postService = {
     }
   },
 
+  // Get posts by community
+  getPostsByCommunity: async (communityId) => {
+    try {
+      const response = await api.get(`/community/${communityId}/posts`)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to fetch posts')
+    }
+  },
+
+  // Create post
+  createPost: async (postData) => {
+    try {
+      const response = await api.post('/post', postData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to create post')
