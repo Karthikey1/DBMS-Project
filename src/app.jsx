@@ -86,3 +86,18 @@ function AppContent() {
               <AdminRoute>
                 <Admin />
               </AdminRoute>
+            } 
+          />
+          
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      {/* Added future flags here to silence console warnings */}
