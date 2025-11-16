@@ -63,3 +63,17 @@ export const eventService = {
   joinEvent: async (eventId, userId) => {
     try {
       const response = await api.post(`/event/${eventId}/join`, { user_id: userId })
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to join event')
+    }
+  },
+
+  // Get events joined by a user
+  getJoinedEvents: async (userId) => {
+    try {
+      const response = await api.get(`/user/${userId}/events/joined`)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
