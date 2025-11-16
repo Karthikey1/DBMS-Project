@@ -30,3 +30,13 @@ const Footer = () => {
             </ul>
           </div>
         </div>
+        
+        <div className="footer-bottom">
+          <p>&copy; 2024 Community Connect. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export default Footer
