@@ -18,3 +18,15 @@ const Header = () => {
         <div className="logo">
           <Link to="/">
             <h2>Community Connect</h2>
+          </Link>
+        </div>
+
+        <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
+          <Link to="/" className="nav-link">Home</Link>
+          
+          {user ? (
+            <>
+              <Link to="/dashboard" className="nav-link">Dashboard</Link>
+              <Link to="/events" className="nav-link">Events</Link>
+              <Link to="/profile" className="nav-link">Profile</Link>
+              {isAdmin && (
