@@ -13,3 +13,18 @@ import CommunityMembers from '../components/communities/CommunityMembers'
 
 const CommunityDetail = () => {
   const { id } = useParams()
+  const { user } = useAuth()
+  const [community, setCommunity] = useState(null)
+  const [posts, setPosts] = useState([])
+  const [events, setEvents] = useState([])
+  const [activeTab, setActiveTab] = useState('posts')
+  const [loading, setLoading] = useState(true)
+  const [showPostForm, setShowPostForm] = useState(false)
+  const [showEventForm, setShowEventForm] = useState(false)
+  const [isMember, setIsMember] = useState(false)
+  const [userRole, setUserRole] = useState(null)
+  const [isCreator, setIsCreator] = useState(false)
+
+  useEffect(() => {
+    loadCommunityData()
+  }, [id])
