@@ -48,3 +48,12 @@ const CommunityCard = ({
 
         {isMember && (
           <button 
+            className="btn btn-danger"
+            onClick={() => onLeave(membership.membership_id)}
+          >
+            Leave Community
+          </button>
+        )}
+      </div>
+    </div>
+  )
