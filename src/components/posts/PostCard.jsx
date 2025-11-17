@@ -31,3 +31,8 @@ const PostCard = ({ post, onDelete }) => {
       }
       alert('Post deleted successfully')
     } catch (error) {
+      console.error('Error deleting post:', error)
+      alert(error.message || 'Failed to delete post')
+    } finally {
+      setDeleting(false)
+    }
