@@ -84,3 +84,8 @@ export const AuthProvider = ({ children }) => {
       const newUser = await userService.createUser(userData);
       
       if (newUser && newUser.user_id) {
+        // NOTE: In a real app, you often call login(userData.email, userData.password) after successful registration
+        return { success: true };
+      } else {
+        return { success: false, error: newUser.error || 'Registration failed.' };
+      }
