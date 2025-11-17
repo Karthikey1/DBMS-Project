@@ -22,3 +22,27 @@ const Home = () => {
         </section>
 
         <section className="features">
+          <div className="container">
+            <h2>What We Offer</h2>
+            <div className="features-grid">
+              <div className="feature-card">
+                <h3>Cultural Communities</h3>
+                <p>Find and join communities based on your cultural, regional, or linguistic background</p>
+              </div>
+              <div className="feature-card">
+                <h3>Social Feed</h3>
+                <p>Share experiences, recipes, and stories with your community members</p>
+              </div>
+              <div className="feature-card">
+                <h3>Events & Gatherings</h3>
+                <p>Organize and participate in cultural events and meetups</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    )
+  }
+
+  return (
+    <div className="home-page">
