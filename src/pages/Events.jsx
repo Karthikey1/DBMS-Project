@@ -19,3 +19,24 @@ const Events = () => {
 
   const loadEvents = async () => {
     try {
+      setLoading(true)
+      const eventsData = await eventService.getAllEvents()
+      setEvents(eventsData)
+      if (user) {
+        const joinedEvents = await eventService.getJoinedEvents(user.user_id)
+        setMyEvents(joinedEvents)
+      }
+    } catch (error) {
+      console.error('Error loading events:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleJoinEvent = async (eventId) => {
+    try {
+      if (!user || !user.user_id) {
+        alert('You must be logged in to join events.')
+        return
+      }
+      if (myEvents.some(event => event.event_id === eventId)) {
