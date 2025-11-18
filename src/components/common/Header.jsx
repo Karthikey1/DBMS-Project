@@ -30,3 +30,24 @@ const Header = () => {
               <Link to="/events" className="nav-link">Events</Link>
               <Link to="/profile" className="nav-link">Profile</Link>
               {isAdmin && (
+                <Link to="/admin" className="nav-link">Admin</Link>
+              )}
+              
+              <button onClick={handleLogout} className="btn-logout">
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link to="/" className="nav-link">Login</Link>
+          )}
+        </nav>
+
+        <button 
+          className="menu-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+  )
