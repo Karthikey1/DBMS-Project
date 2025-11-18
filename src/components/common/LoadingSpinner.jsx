@@ -13,3 +13,6 @@ const LoadingSpinner = ({ size = 'medium', text = 'Loading...' }) => {
       {text && <p className="loading-text">{text}</p>}
     </div>
   )
+}
+
+export default LoadingSpinner
