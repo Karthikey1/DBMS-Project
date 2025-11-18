@@ -34,3 +34,25 @@ const CommunityMembers = ({ communityId }) => {
         <div className="empty-state">
           <p>No members found in this community.</p>
         </div>
+      ) : (
+        <div className="members-list">
+          {members.map(member => (
+            <div key={member.membership_id} className="member-card">
+              <div className="member-info">
+                <h4>{member.uname}</h4>
+                <span className={`member-role ${member.role}`}>
+                  {member.role}
+                </span>
+              </div>
+              
+              <div className="member-meta">
+                <span>Joined: {new Date(member.joined_on).toLocaleDateString()}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
