@@ -31,3 +31,11 @@ export const createEvent = async (req, res) => {
   }
 
   // Validate and sanitize input
+  const trimmedTitle = event_title.trim();
+  const trimmedDescription = event_description?.trim() || null;
+  const trimmedLocation = location.trim();
+
+  if (trimmedTitle.length === 0) {
+    return res.status(400).json({ 
+      message: "Invalid event title",
+      error: "Event title cannot be empty"
