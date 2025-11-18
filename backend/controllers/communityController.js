@@ -59,3 +59,28 @@ export const createCommunity = async (req, res) => {
       message: "Invalid community name",
       error: "Community name cannot be empty"
     });
+  }
+
+  if (trimmedCname.length > 100) {
+    return res.status(400).json({ 
+      message: "Invalid community name",
+      error: "Community name must be 100 characters or less"
+    });
+  }
+
+  // Validate user_id is a number
+  const userId = parseInt(user_id);
+  if (isNaN(userId) || userId <= 0) {
+    return res.status(400).json({ 
+      message: "Invalid user_id",
+      error: "user_id must be a positive number"
+    });
+  }
+
+  try {
+    // Validate that user exists
+    const [userExists] = await pool.query(
+      "SELECT user_id FROM user WHERE user_id = ?",
+      [userId]
+    );
+    if (userExists.length === 0) {
