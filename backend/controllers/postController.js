@@ -22,3 +22,20 @@ export const getAllPosts = async (req, res) => {
 export const getCommunityPosts = async (req, res) => {
   const { id } = req.params;
   try {
+    const [rows] = await pool.query(`
+      SELECT p.*, u.uname AS author_name
+      FROM post p
+      JOIN user u ON p.user_id = u.user_id
+      WHERE p.community_id = ?
+      ORDER BY p.created_at DESC;
+    `, [id]);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+// Create new post
+export const createPost = async (req, res) => {
+  const { title, content, user_id, community_id } = req.body;
