@@ -23,3 +23,21 @@ export const userService = {
       throw new Error(errorMessage || 'Failed to fetch user profile')
     }
   },
+
+  // Create user
+  createUser: async (userData) => {
+    try {
+      const response = await api.post('/user', userData)
+      return response.data
+    } catch (error) {
+      // Extract error message from response
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage)
+    }
+  },
+
+  // Login user
+  loginUser: async (email, password) => {
+    try {
+      const response = await api.post('/user/login', { email, password })
+      return response.data
