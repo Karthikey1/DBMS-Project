@@ -20,3 +20,16 @@ const LoginForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setError('')
+
+    const result = await login(formData.email, formData.password)
+    if (result.success) {
+      window.location.href = '/dashboard';
+    } else {
+      setError(result.error || 'Login failed')
+    }
+    setLoading(false)
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="auth-form">
