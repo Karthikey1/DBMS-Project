@@ -56,3 +56,4 @@ const CommunityMembers = ({ communityId }) => {
   )
 }
 
+export default CommunityMembers
