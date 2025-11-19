@@ -25,3 +25,12 @@ const CommunityList = ({
           community={community}
           onJoin={onJoinCommunity}
           onLeave={onLeaveCommunity}
+          showJoinButton={showJoinButton}
+          myCommunities={myCommunities}
+        />
+      ))}
+    </div>
+  )
+}
+
+export default CommunityList
