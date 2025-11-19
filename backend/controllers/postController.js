@@ -39,3 +39,11 @@ export const getCommunityPosts = async (req, res) => {
 // Create new post
 export const createPost = async (req, res) => {
   const { title, content, user_id, community_id } = req.body;
+  
+  // Validate required fields
+  if (!title || !content || !user_id || !community_id) {
+    return res.status(400).json({ 
+      message: "Missing required fields",
+      error: "title, content, user_id, and community_id are required"
+    });
+  }
