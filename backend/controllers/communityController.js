@@ -84,3 +84,11 @@ export const createCommunity = async (req, res) => {
       [userId]
     );
     if (userExists.length === 0) {
+      return res.status(404).json({ 
+        message: "User not found",
+        error: `The user_id ${userId} does not exist in the database. Please use a valid user ID.`
+      });
+    }
+
+    // Check if community name already exists (optional - you may want to allow duplicate names)
+    // Uncomment if you want unique community names
