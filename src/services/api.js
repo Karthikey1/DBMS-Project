@@ -44,3 +44,18 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Clear all authentication-related items from localStorage
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      localStorage.removeItem('isAdmin')
+      window.location.href = '/'
+    }
+    
+    // Handle network errors
+    if (!error.response) {
+      console.error('Network error:', error.message)
+      throw new Error('Network error: Unable to connect to server')
+    }
+    
+    return Promise.reject(error)
+  }
+)
