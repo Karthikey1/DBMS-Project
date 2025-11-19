@@ -39,3 +39,9 @@ export const createEvent = async (req, res) => {
     return res.status(400).json({ 
       message: "Invalid event title",
       error: "Event title cannot be empty"
+    });
+  }
+
+  if (trimmedTitle.length > 200) {
+    return res.status(400).json({ 
+      message: "Invalid event title",
