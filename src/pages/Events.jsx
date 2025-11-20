@@ -40,3 +40,24 @@ const Events = () => {
         return
       }
       if (myEvents.some(event => event.event_id === eventId)) {
+        alert('You have already joined this event.')
+        return
+      }
+      await eventService.joinEvent(eventId, user.user_id)
+      loadEvents() // Reload all data to update event joined status
+      alert('Successfully joined event!')
+    } catch (error) {
+      console.error('Error joining event:', error)
+      alert(error.message || 'Failed to join event.')
+    }
+   }
+
+  const handleCreateEvent = async (eventData) => {
+    try {
+      await eventService.createEvent({
+        ...eventData,
+        user_id: user.user_id
+      })
+      setShowCreateForm(false)
+      loadEvents() // Reload events
+    } catch (error) {
