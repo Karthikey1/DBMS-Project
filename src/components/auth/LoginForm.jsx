@@ -33,3 +33,22 @@ const LoginForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="auth-form">
+      {error && (
+        <div className="alert alert-error">
+          {error}
+        </div>
+      )}
+      
+      <div className="form-group">
+        <label htmlFor="email" className="form-label">
+          Email Address
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          className="form-input"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          placeholder="Enter your email"
