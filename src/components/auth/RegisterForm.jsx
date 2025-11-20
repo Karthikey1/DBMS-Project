@@ -79,3 +79,15 @@ const RegisterForm = () => {
           onChange={handleChange}
           required
           placeholder="Enter your email"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="password" className="form-label">
+          Password
+        </label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          className="form-input"
