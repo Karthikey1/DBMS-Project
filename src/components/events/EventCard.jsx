@@ -8,3 +8,28 @@ const EventCard = ({ event, onDelete, onJoin, hasJoined = false }) => {
   const [isJoining, setIsJoining] = useState(false)
   const [joined, setJoined] = useState(hasJoined)
 
+  // --- THIS LOGIC WAS MISSING IN YOUR ERROR LOGS ---
+  const eventDate = new Date(event.event_date)
+  const now = new Date()
+  const isPastEvent = eventDate < now
+  // ------------------------------------------------
+
+  const isAuthor = user && user.user_id === event.user_id
+
+  useEffect(() => {
+    setJoined(hasJoined)
+  }, [hasJoined])
+
+  const handleDelete = async () => {
+    if (!window.confirm('Are you sure you want to delete this event?')) return
+    if (!user || !user.user_id) {
+      alert('You must be logged in to delete events')
+      return
+    }
+
+    setDeleting(true)
+    try {
+      await eventService.deleteEvent(event.event_id, user.user_id)
+      if (onDelete) onDelete(event.event_id)
+      alert('Event deleted successfully')
+    } catch (error) {
