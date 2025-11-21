@@ -46,3 +46,23 @@ const Home = () => {
 
   return (
     <div className="home-page">
+      <section className="hero">
+        <div className="container">
+          <h1>Community Connect</h1>
+          <p>Bridge the gap between your new location and cultural roots</p>
+        </div>
+      </section>
+
+      <section className="auth-section">
+        <div className="container">
+          <div className="auth-tabs">
+            <button 
+              className={`tab ${activeTab === 'login' ? 'active' : ''}`}
+              onClick={() => setActiveTab('login')}
+            >
+              Login
+            </button>
+            <button 
+              className={`tab ${activeTab === 'register' ? 'active' : ''}`}
+              onClick={() => setActiveTab('register')}
+            >
