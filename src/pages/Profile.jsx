@@ -45,3 +45,27 @@ const Profile = () => {
     } catch (error) {
       console.error('Error loading user data:', error)
       setError(error.message || 'Failed to load user data')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  const handleSave = async () => {
+    try {
+      const result = await updateUser(formData)
+      if (result.success && result.user) {
+        setUserData(result.user)
+        setEditing(false)
+        // Show success message or notification
+      } else {
+        // Handle error
+        console.error('Error updating profile:', result.error)
+        alert(result.error || 'Failed to update profile')
+      }
