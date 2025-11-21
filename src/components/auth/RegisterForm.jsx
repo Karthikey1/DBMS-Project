@@ -91,3 +91,26 @@ const RegisterForm = () => {
           id="password"
           name="password"
           className="form-input"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          placeholder="Create a password"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="home_town" className="form-label">
+          Home Town
+        </label>
+        <input
+          type="text"
+          id="home_town"
+          name="home_town"
+          className="form-input"
+          value={formData.home_town}
+          onChange={handleChange}
+          placeholder="Where are you from?"
+        />
+      </div>
+
+      <div className="form-group">
