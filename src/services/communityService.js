@@ -43,3 +43,28 @@ export const communityService = {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
       throw new Error(errorMessage || 'Failed to update community')
     }
+  },
+
+  // Delete community
+  deleteCommunity: async (id, userId) => {
+    try {
+      // user_id will be automatically added by API interceptor to query params
+      const response = await api.delete(`/community/${id}`, {
+        params: { user_id: userId }
+      })
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to delete community')
+    }
+  },
+
+  // Get user's communities
+  getUserCommunities: async (userId) => {
+    try {
+      const response = await api.get(`/user/${userId}/communities`)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to fetch user communities')
+    }
