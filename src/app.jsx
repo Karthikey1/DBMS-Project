@@ -101,3 +101,11 @@ function App() {
   return (
     <AuthProvider>
       {/* Added future flags here to silence console warnings */}
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AppContent />
+      </Router>
+    </AuthProvider>
+  )
+}
+
+export default App
