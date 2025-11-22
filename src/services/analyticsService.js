@@ -7,3 +7,7 @@ export const analyticsService = {
       return response.data
     } catch (error) {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to fetch member stats')
+    }
+  },
+}
