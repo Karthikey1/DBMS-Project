@@ -68,3 +68,13 @@ export const communityService = {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
       throw new Error(errorMessage || 'Failed to fetch user communities')
     }
+  },
+
+  // Join community
+  joinCommunity: async (membershipData) => {
+    try {
+      const response = await api.post('/members/join', membershipData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to join community')
