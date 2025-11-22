@@ -28,3 +28,18 @@ const CommunityDetail = () => {
   useEffect(() => {
     loadCommunityData()
   }, [id])
+
+  const loadCommunityData = async () => {
+    try {
+      setLoading(true)
+      const [communityData, postsData, eventsData] = await Promise.all([
+        communityService.getCommunityById(id),
+        postService.getPostsByCommunity(id),
+        eventService.getEventsByCommunity(id)
+      ])
+      setCommunity(communityData)
+      setPosts(postsData)
+      setEvents(eventsData)
+      
+      // Check if user is the creator and member
+      if (user && communityData) {
