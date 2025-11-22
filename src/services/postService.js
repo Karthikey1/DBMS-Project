@@ -31,3 +31,21 @@ export const postService = {
     } catch (error) {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
       throw new Error(errorMessage || 'Failed to create post')
+    }
+  },
+
+  // Update post
+  updatePost: async (id, postData) => {
+    try {
+      const response = await api.put(`/post/${id}`, postData)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to update post')
+    }
+  },
+
+  // Delete post
+  deletePost: async (id, userId) => {
+    try {
+      // user_id will be automatically added by API interceptor to query params
