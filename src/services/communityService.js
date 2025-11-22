@@ -78,3 +78,22 @@ export const communityService = {
     } catch (error) {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
       throw new Error(errorMessage || 'Failed to join community')
+    }
+  },
+
+  // Leave community
+  leaveCommunity: async (membershipId) => {
+    try {
+      const response = await api.delete(`/members/leave/${membershipId}`)
+      return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to leave community')
+    }
+  },
+
+  // Get community members
+  getCommunityMembers: async (communityId) => {
+    try {
+      const response = await api.get(`/community/${communityId}/members`)
+      return response.data
