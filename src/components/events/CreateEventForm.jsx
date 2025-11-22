@@ -21,3 +21,11 @@ const CreateEventForm = ({ onClose, onSubmit }) => {
     const fetchCommunities = async () => {
       try {
         const data = await communityService.getAllCommunities()
+        setCommunities(data)
+        if (data.length > 0) {
+          setSelectedCommunityId(data[0].community_id) // Select the first community by default
+        }
+      } catch (error) {
+        console.error('Error fetching communities:', error)
+        // Optionally display an error message to the user
+        alert('Failed to load communities. Please try again later.')
