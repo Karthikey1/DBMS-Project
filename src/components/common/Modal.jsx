@@ -27,3 +27,15 @@ const Modal = ({ isOpen, onClose, title, children }) => {
         <div className="modal-header">
           <h2>{title}</h2>
           <button className="modal-close" onClick={onClose}>
+            ×
+          </button>
+        </div>
+        <div className="modal-body">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Modal
