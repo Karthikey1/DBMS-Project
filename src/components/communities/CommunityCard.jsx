@@ -57,3 +57,6 @@ const CommunityCard = ({
       </div>
     </div>
   )
+}
+
+export default CommunityCard
