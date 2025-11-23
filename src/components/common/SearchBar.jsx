@@ -21,3 +21,10 @@
 //         placeholder="Search..."
 //         value={searchTerm}
 //         onChange={handleChange}
+//         style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '4px', marginRight: '8px' }}
+//       />
+//       <button
+//         type="submit"
+//         style={{ padding: '8px 12px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+//       >
+//         Search
