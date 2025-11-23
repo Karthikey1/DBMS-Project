@@ -22,3 +22,22 @@ const CreatePostForm = ({ onClose, onSubmit, communities = [] }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'selectedCommunity') {
+      setSelectedCommunityId(value);
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value
+      });
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.title.trim() || !formData.content.trim() || !selectedCommunityId) {
+      alert('Please fill in all fields and select a community');
+      return;
+    }
+
+    setLoading(true);
+    await onSubmit({
+      ...formData,
