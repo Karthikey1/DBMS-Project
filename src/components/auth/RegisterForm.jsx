@@ -114,3 +114,27 @@ const RegisterForm = () => {
       </div>
 
       <div className="form-group">
+        <label htmlFor="birth_date" className="form-label">
+          Birth Date
+        </label>
+        <input
+          type="date"
+          id="birth_date"
+          name="birth_date"
+          className="form-input"
+          value={formData.birth_date}
+          onChange={handleChange}
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="phone_numbers" className="form-label">
+          Phone Number
+        </label>
+        <input
+          type="tel"
+          id="phone_numbers"
+          name="phone_numbers"
+          className="form-input"
+          value={formData.phone_numbers}
+          onChange={handleChange}
