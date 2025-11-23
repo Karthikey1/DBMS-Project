@@ -47,3 +47,21 @@ export const createPost = async (req, res) => {
       error: "title, content, user_id, and community_id are required"
     });
   }
+
+  // Validate and sanitize input
+  const trimmedTitle = title.trim();
+  const trimmedContent = content.trim();
+
+  if (trimmedTitle.length === 0) {
+    return res.status(400).json({ 
+      message: "Invalid title",
+      error: "Title cannot be empty"
+    });
+  }
+
+  if (trimmedTitle.length > 200) {
+    return res.status(400).json({ 
+      message: "Invalid title",
+      error: "Title must be 200 characters or less"
+    });
+  }
