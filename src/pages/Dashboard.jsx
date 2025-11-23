@@ -43,3 +43,19 @@ const Dashboard = () => {
           communityService.getUserCommunities(user.user_id),
           eventService.getJoinedEvents(user.user_id),
         ]);
+
+        setMyCommunities(userCommunities || []);
+        setMyEvents(joinedEvents || []);
+        setMyPosts((postsData || []).filter(post => post.user_id === user.user_id));
+      }
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+      // Optionally display an error message to the user
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDashboardData()
+  }, [user])
