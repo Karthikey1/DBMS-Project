@@ -66,3 +66,9 @@ const Home = () => {
               className={`tab ${activeTab === 'register' ? 'active' : ''}`}
               onClick={() => setActiveTab('register')}
             >
+              Register
+            </button>
+          </div>
+
+          <div className="auth-content">
+            {activeTab === 'login' ? <LoginForm /> : <RegisterForm />}
