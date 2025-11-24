@@ -25,3 +25,8 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// API routes
+app.use("/api/user", userRoutes);
+app.use("/api/community", communityRoutes);
+app.use("/api/members", memberRoutes);
+app.use("/api/post", postRoutes);
