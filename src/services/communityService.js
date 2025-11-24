@@ -97,3 +97,9 @@ export const communityService = {
     try {
       const response = await api.get(`/community/${communityId}/members`)
       return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to fetch community members')
+    }
+  }
+}
