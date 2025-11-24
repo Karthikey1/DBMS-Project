@@ -82,3 +82,17 @@ export const updateUser = async (req, res) => {
     });
   }
 
+  try {
+    const [existing] = await pool.query("SELECT * FROM user WHERE user_id = ?", [id]);
+    if (existing.length === 0) return res.status(404).json({ message: "User not found" });
+
+    const updates = [];
+    const values = [];
+    
+    if (uname) { updates.push("uname = ?"); values.push(uname); }
+    if (email) { updates.push("email = ?"); values.push(email); }
+    if (password) { updates.push("password = ?"); values.push(password); }
+    if (birth_date) { updates.push("birth_date = ?"); values.push(formatDateForMySQL(birth_date)); }
+    if (phone_numbers) { updates.push("phone_numbers = ?"); values.push(phone_numbers); }
+    if (home_town) { updates.push("home_town = ?"); values.push(home_town); }
+
