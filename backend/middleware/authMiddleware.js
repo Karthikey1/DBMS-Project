@@ -88,3 +88,17 @@ export const checkOwnership = async (req, res, next) => {
         );
         if (eventRows.length === 0) {
           return res.status(404).json({ message: "Event not found" });
+        }
+        ownerId = eventRows[0].user_id;
+        break;
+
+      case 'community':
+        const [communityRows] = await pool.query(
+          "SELECT user_id FROM community WHERE community_id = ?",
+          [resourceId]
+        );
+        if (communityRows.length === 0) {
+          return res.status(404).json({ message: "Community not found" });
+        }
+        ownerId = communityRows[0].user_id;
+        break;
