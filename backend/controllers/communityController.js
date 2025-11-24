@@ -92,3 +92,25 @@ export const createCommunity = async (req, res) => {
 
     // Check if community name already exists (optional - you may want to allow duplicate names)
     // Uncomment if you want unique community names
+    // const [nameCheck] = await pool.query(
+    //   "SELECT community_id FROM community WHERE cname = ?",
+    //   [trimmedCname]
+    // );
+    // if (nameCheck.length > 0) {
+    //   return res.status(409).json({ 
+    //     message: "Community name already exists",
+    //     error: "A community with this name already exists. Please choose a different name."
+    //   });
+    // }
+
+    const communityId = await getNextSequentialId("community", "community_id");
+
+    await pool.query(
+      "INSERT INTO community (community_id, cname, description, user_id) VALUES (?, ?, ?, ?)",
+      [communityId, trimmedCname, trimmedDescription, userId]
+    );
+
+    // Automatically add creator as admin member
+    try {
+      await pool.query(
+        "INSERT INTO members (user_id, community_id, role) VALUES (?, ?, ?)",
