@@ -45,3 +45,15 @@ export const createEvent = async (req, res) => {
   if (trimmedTitle.length > 200) {
     return res.status(400).json({ 
       message: "Invalid event title",
+      error: "Event title must be 200 characters or less"
+    });
+  }
+
+  if (trimmedLocation.length === 0) {
+    return res.status(400).json({ 
+      message: "Invalid location",
+      error: "Location cannot be empty"
+    });
+  }
+
+  if (trimmedLocation.length > 255) {
