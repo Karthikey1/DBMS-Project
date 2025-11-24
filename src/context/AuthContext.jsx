@@ -89,3 +89,25 @@ export const AuthProvider = ({ children }) => {
       } else {
         return { success: false, error: newUser.error || 'Registration failed.' };
       }
+    } catch (error) {
+      return { success: false, error: error.message || 'Registration failed.' };
+    }
+  }, []);
+
+  const logout = clearSession; // Use the memoized helper function
+
+  const updateUser = useCallback(async (updatedFields) => {
+    try {
+      if (!user || !user.user_id) {
+        return { success: false, error: "User ID missing for update." };
+      }
+      
+      const response = await userService.updateUser(user.user_id, updatedFields);
+
+      if (response && (response.user_id || response.id)) {
+        // Critical Improvement: Merge the existing user data with the API response
+        // This ensures fields not returned by the API (like 'role') are retained.
+        const safeUser = { ...user, ...response };
+        
+        setUser(safeUser);
+        localStorage.setItem('user', JSON.stringify(safeUser));
