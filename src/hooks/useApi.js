@@ -44,3 +44,11 @@ export const useApi = (apiCall, dependencies = []) => {
       } catch (err) {
         setError(err.message)
       } finally {
+        setLoading(false)
+      }
+    }
+    fetchData()
+  } }
+}
+
+export default useApi
