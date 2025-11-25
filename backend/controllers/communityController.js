@@ -114,3 +114,18 @@ export const createCommunity = async (req, res) => {
     try {
       await pool.query(
         "INSERT INTO members (user_id, community_id, role) VALUES (?, ?, ?)",
+        [userId, communityId, 'admin']
+      );
+    } catch (memberErr) {
+      // If adding member fails, log error but don't fail the community creation
+      // (in case there's a duplicate or constraint issue)
+      console.error("Error adding creator as member:", memberErr);
+    }
+
+    // Return community with creator name and member count
+    const [created] = await pool.query(`
+      SELECT c.*, u.uname AS creator_name,
+        (SELECT COUNT(*) FROM members m WHERE m.community_id = c.community_id) AS member_count
+      FROM community c
+      LEFT JOIN user u ON c.user_id = u.user_id
+      WHERE c.community_id = ?
