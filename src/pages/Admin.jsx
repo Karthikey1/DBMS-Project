@@ -29,3 +29,12 @@ const Admin = () => {
     } else {
       loadAnalyticsData();
     }
+  }, [selectedView, selectedTable])
+
+  const loadTableData = async () => {
+    try {
+      setLoading(true)
+      let response
+      
+      switch (selectedTable) {
+        case 'users':
