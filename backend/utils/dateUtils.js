@@ -37,3 +37,8 @@ export function formatDateForMySQL(date) {
  * @param {string|Date|null} date - MySQL DATE string
  * @returns {string|null} - ISO string or null
  */
+export function formatDateFromMySQL(date) {
+  if (!date) return null;
+  return new Date(date).toISOString();
+}
+
