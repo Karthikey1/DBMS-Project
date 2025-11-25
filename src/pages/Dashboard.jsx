@@ -59,3 +59,8 @@ const Dashboard = () => {
   useEffect(() => {
     loadDashboardData()
   }, [user])
+
+  const handleJoinCommunity = async (communityId) => {
+    try {
+      await communityService.joinCommunity({
+        user_id: user.user_id,
