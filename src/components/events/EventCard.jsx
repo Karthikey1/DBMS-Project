@@ -39,3 +39,10 @@ const EventCard = ({ event, onDelete, onJoin, hasJoined = false }) => {
       setDeleting(false)
     }
   }
+
+  const handleJoinClick = async () => {
+    if (!user || !user.user_id) {
+      alert('You must be logged in to join events')
+      return
+    }
+    if (onJoin) {
