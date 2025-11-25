@@ -33,3 +33,9 @@ const EventCard = ({ event, onDelete, onJoin, hasJoined = false }) => {
       if (onDelete) onDelete(event.event_id)
       alert('Event deleted successfully')
     } catch (error) {
+      console.error('Error deleting event:', error)
+      alert(error.message || 'Failed to delete event')
+    } finally {
+      setDeleting(false)
+    }
+  }
