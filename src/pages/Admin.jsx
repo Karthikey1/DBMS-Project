@@ -38,3 +38,17 @@ const Admin = () => {
       
       switch (selectedTable) {
         case 'users':
+          response = await userService.getAllUsers()
+          break
+        case 'communities':
+          response = await communityService.getAllCommunities()
+          break
+        case 'posts':
+          response = await postService.getAllPosts()
+          break
+        case 'events':
+          response = await eventService.getAllEvents()
+          break
+        default:
+          response = []
+      }
