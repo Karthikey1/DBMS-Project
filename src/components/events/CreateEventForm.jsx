@@ -29,3 +29,21 @@ const CreateEventForm = ({ onClose, onSubmit }) => {
         console.error('Error fetching communities:', error)
         // Optionally display an error message to the user
         alert('Failed to load communities. Please try again later.')
+      }
+    }
+    fetchCommunities()
+  }, [])
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    if (name === 'selectedCommunity') {
+      setSelectedCommunityId(value)
+    } else if (name === 'newCommunityName') {
+      setNewCommunityName(value)
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value
+      })
+    }
+  }
