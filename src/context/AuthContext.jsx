@@ -111,3 +111,13 @@ export const AuthProvider = ({ children }) => {
         
         setUser(safeUser);
         localStorage.setItem('user', JSON.stringify(safeUser));
+        return { success: true, user: safeUser };
+      }
+      
+      return { success: false, error: "Update failed: Invalid server response." };
+    } catch (error) {
+      console.error('Update user error:', error);
+      return { success: false, error: error.message || 'Failed to update user.' };
+    }
+  }, [user]); // Dependency: user is needed to get the user_id for the API call
+
