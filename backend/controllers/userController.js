@@ -96,3 +96,11 @@ export const updateUser = async (req, res) => {
     if (phone_numbers) { updates.push("phone_numbers = ?"); values.push(phone_numbers); }
     if (home_town) { updates.push("home_town = ?"); values.push(home_town); }
 
+    if (updates.length === 0) return res.status(400).json({ message: "No updates provided" });
+
+    values.push(id);
+    await pool.query(`UPDATE user SET ${updates.join(", ")} WHERE user_id = ?`, values);
+    
+    const [updated] = await pool.query("SELECT * FROM user WHERE user_id = ?", [id]);
+    const { password: _, ...userWithoutPassword } = updated[0];
+    res.json(userWithoutPassword);
