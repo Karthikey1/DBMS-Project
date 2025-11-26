@@ -14,3 +14,21 @@ export const COMMUNITY_TYPES = {
 }
 
 export const EVENT_TYPES = {
+  CULTURAL: 'cultural',
+  SOCIAL: 'social',
+  EDUCATIONAL: 'educational',
+  RELIGIOUS: 'religious'
+}
+
+export const STORAGE_KEYS = {
+  USER: 'user',
+  TOKEN: 'token',
+  THEME: 'theme'
+}
+
+export const DEFAULT_PAGINATION = {
+  page: 1,
+  limit: 10,
+  sortBy: 'created_at',
+  sortOrder: 'desc'
+}
