@@ -65,3 +65,10 @@ export const createPost = async (req, res) => {
       error: "Title must be 200 characters or less"
     });
   }
+
+  if (trimmedContent.length === 0) {
+    return res.status(400).json({ 
+      message: "Invalid content",
+      error: "Content cannot be empty"
+    });
+  }
