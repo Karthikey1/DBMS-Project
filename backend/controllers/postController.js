@@ -72,3 +72,13 @@ export const createPost = async (req, res) => {
       error: "Content cannot be empty"
     });
   }
+
+  // Validate user_id and community_id are numbers
+  const userId = parseInt(user_id);
+  const communityId = parseInt(community_id);
+
+  if (isNaN(userId) || userId <= 0) {
+    return res.status(400).json({ 
+      message: "Invalid user_id",
+      error: "user_id must be a positive number"
+    });
