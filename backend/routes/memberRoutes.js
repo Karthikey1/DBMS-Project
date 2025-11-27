@@ -7,3 +7,8 @@ import {
 
 const router = express.Router();
 
+router.post("/join", joinCommunity);
+router.delete("/leave/:membershipId", leaveCommunity);
+router.get("/community/:id/members", getCommunityMembers);
+
+export default router;
