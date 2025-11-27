@@ -82,3 +82,18 @@ export const createPost = async (req, res) => {
       message: "Invalid user_id",
       error: "user_id must be a positive number"
     });
+  }
+
+  if (isNaN(communityId) || communityId <= 0) {
+    return res.status(400).json({ 
+      message: "Invalid community_id",
+      error: "community_id must be a positive number"
+    });
+  }
+
+  try {
+    // Validate that user exists
+    const [userExists] = await pool.query(
+      "SELECT user_id FROM user WHERE user_id = ?",
+      [userId]
+    );
