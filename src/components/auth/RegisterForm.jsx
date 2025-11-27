@@ -138,3 +138,16 @@ const RegisterForm = () => {
           className="form-input"
           value={formData.phone_numbers}
           onChange={handleChange}
+          placeholder="Your phone number"
+        />
+      </div>
+
+      <button 
+        type="submit" 
+        className="btn btn-primary btn-full"
+        disabled={loading}
+      >
+        {loading ? 'Creating Account...' : 'Create Account'}
+      </button>
+    </form>
+  )
