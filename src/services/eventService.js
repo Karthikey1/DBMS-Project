@@ -77,3 +77,7 @@ export const eventService = {
       return response.data
     } catch (error) {
       const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to fetch joined events')
+    }
+  }
+}
