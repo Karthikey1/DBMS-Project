@@ -64,3 +64,9 @@ export const userService = {
     try {
       const response = await api.delete(`/user/${id}`)
       return response.data
+    } catch (error) {
+      const errorMessage = error.response?.data?.error || error.response?.data?.message || error.message
+      throw new Error(errorMessage || 'Failed to delete user')
+    }
+  }
+}
