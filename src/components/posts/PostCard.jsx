@@ -36,3 +36,24 @@ const PostCard = ({ post, onDelete }) => {
     } finally {
       setDeleting(false)
     }
+  }
+
+  return (
+    <div className="post-card">
+      <div className="post-header">
+        <div className="post-author">
+          <h4>{post.author_name || 'Unknown User'}</h4>
+          <span className="post-date">
+            {new Date(post.created_at).toLocaleDateString()} at{' '}
+            {new Date(post.created_at).toLocaleTimeString()}
+          </span>
+        </div>
+        
+        {isAuthor && (
+          <div className="post-actions">
+            <button 
+              className="btn btn-danger btn-sm" 
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? 'Deleting...' : 'Delete'}
