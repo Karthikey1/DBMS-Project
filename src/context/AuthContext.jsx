@@ -121,3 +121,27 @@ export const AuthProvider = ({ children }) => {
     }
   }, [user]); // Dependency: user is needed to get the user_id for the API call
 
+  // --- Context Value ---
+
+  const value = {
+    // State
+    user,
+    isAdmin,
+    token,
+    loading, // Initial loading state (from localStorage)
+    isAuthenticated: !!user,
+    
+    // Actions (Memoized)
+    login,
+    register,
+    logout,
+    updateUser,
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {/* Show children only after the initial loading/storage check is complete */}
+      {loading ? <LoadingSpinner /> : children}
+    </AuthContext.Provider>
+  );
+};
