@@ -52,3 +52,8 @@ const LoginForm = () => {
           onChange={handleChange}
           required
           placeholder="Enter your email"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="password" className="form-label">
