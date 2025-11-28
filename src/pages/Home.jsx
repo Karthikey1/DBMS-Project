@@ -72,3 +72,11 @@ const Home = () => {
 
           <div className="auth-content">
             {activeTab === 'login' ? <LoginForm /> : <RegisterForm />}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export default Home
