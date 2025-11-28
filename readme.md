@@ -75,3 +75,16 @@ backend/
 - **API Integration**: Axios for HTTP requests
 - **Routing**: React Router for navigation
 
+## 🔧 Backend Development Guide
+
+### Database Schema
+
+#### User Table
+```sql
+CREATE TABLE user (
+    user_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    uname VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    birth_date DATE,
+    phone_numbers VARCHAR(20),
