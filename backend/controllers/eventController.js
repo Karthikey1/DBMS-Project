@@ -57,3 +57,13 @@ export const createEvent = async (req, res) => {
   }
 
   if (trimmedLocation.length > 255) {
+    return res.status(400).json({ 
+      message: "Invalid location",
+      error: "Location must be 255 characters or less"
+    });
+  }
+
+  // Validate user_id and community_id are numbers
+  const userId = parseInt(user_id);
+  const communityId = parseInt(community_id);
+
