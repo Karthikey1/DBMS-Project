@@ -76,3 +76,18 @@ const Events = () => {
     }
     try {
       await eventService.deleteEvent(eventId, user.user_id)
+      loadEvents() // Reload events
+      alert('Event deleted successfully!')
+    } catch (error) {
+      console.error('Error deleting event:', error)
+      alert(error.message || 'Failed to delete event.')
+    }
+  }
+
+  const filteredEvents = events.filter(event => {
+    const eventDate = new Date(event.event_date)
+    const today = new Date()
+    
+    switch (filter) {
+      case 'upcoming':
+        return eventDate >= today
