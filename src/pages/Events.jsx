@@ -61,3 +61,18 @@ const Events = () => {
       setShowCreateForm(false)
       loadEvents() // Reload events
     } catch (error) {
+      console.error('Error creating event:', error)
+      alert(error.message || 'Failed to create event')
+    }
+  }
+
+  const handleDeleteEvent = async (eventId) => {
+    if (!window.confirm('Are you sure you want to delete this event?')) {
+      return
+    }
+    if (!user || !user.user_id) {
+      alert('You must be logged in to delete events.')
+      return
+    }
+    try {
+      await eventService.deleteEvent(eventId, user.user_id)
