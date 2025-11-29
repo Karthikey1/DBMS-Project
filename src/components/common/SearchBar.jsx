@@ -28,3 +28,9 @@
 //         style={{ padding: '8px 12px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
 //       >
 //         Search
+//       </button>
+//     </form>
+//   );
+// }
+
+// export default SearchBar;
