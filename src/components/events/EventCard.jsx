@@ -46,3 +46,17 @@ const EventCard = ({ event, onDelete, onJoin, hasJoined = false }) => {
       return
     }
     if (onJoin) {
+      setIsJoining(true)
+      try {
+        if (joined) {
+          alert('You have already joined this event')
+          return
+        }
+        await onJoin(event.event_id, user.user_id)
+        setJoined(true)
+        alert('Successfully joined event!')
+      } catch (error) {
+        console.error('Error joining event:', error)
+        alert(error.message || 'Failed to join event')
+      } finally {
+        setIsJoining(false)
