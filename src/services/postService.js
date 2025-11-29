@@ -58,3 +58,4 @@ export const postService = {
       throw new Error(errorMessage || 'Failed to delete post')
     }
   }
+}
