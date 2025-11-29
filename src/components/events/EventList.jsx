@@ -21,3 +21,9 @@ const EventList = ({ events, onDeleteEvent, onJoinEvent, myEvents = [] }) => {
           onJoin={onJoinEvent}
             hasJoined={myEvents.some(myEvent => myEvent.event_id === event.event_id)}
         />
+      ))}
+    </div>
+  )
+}
+
+export default EventList
