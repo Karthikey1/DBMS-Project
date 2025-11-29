@@ -102,3 +102,13 @@ export const checkOwnership = async (req, res, next) => {
         }
         ownerId = communityRows[0].user_id;
         break;
+
+      default:
+        return res.status(500).json({ 
+          message: "Server error",
+          error: "Unknown resource type"
+        });
+    }
+
+    if (ownerId !== userId) {
+      return res.status(403).json({ 
