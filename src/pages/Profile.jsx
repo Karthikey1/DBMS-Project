@@ -69,3 +69,21 @@ const Profile = () => {
         console.error('Error updating profile:', result.error)
         alert(result.error || 'Failed to update profile')
       }
+    } catch (error) {
+      console.error('Error updating profile:', error)
+      alert(error.message || 'Failed to update profile')
+    }
+  }
+
+  const handleCancel = () => {
+    setFormData(userData)
+    setEditing(false)
+  }
+
+  if (loading) {
+    return <LoadingSpinner />
+  }
+
+  if (!user) {
+    return (
+      <div className="container">
