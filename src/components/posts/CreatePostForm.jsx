@@ -41,3 +41,12 @@ const CreatePostForm = ({ onClose, onSubmit, communities = [] }) => {
     setLoading(true);
     await onSubmit({
       ...formData,
+      community_id: selectedCommunityId,
+      user_id: user.user_id
+    });
+    setLoading(false);
+  };
+
+  return (
+    <Modal isOpen={true} onClose={onClose} title="Create New Post">
+      <form onSubmit={handleSubmit} className="modal-form">
