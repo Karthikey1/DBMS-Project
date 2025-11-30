@@ -112,3 +112,27 @@ export const checkOwnership = async (req, res, next) => {
 
     if (ownerId !== userId) {
       return res.status(403).json({ 
+        message: "Forbidden",
+        error: "You do not have permission to perform this action. Only the creator can modify or delete this resource."
+      });
+    }
+
+    next();
+  } catch (err) {
+    console.error("Authorization check error:", err);
+    res.status(500).json({ 
+      message: "Server error", 
+      error: err.message 
+    });
+  }
+};
+
+/**
+ * Check if user is admin or moderator of a community
+ */
+export const checkCommunityRole = async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const communityId = req.params.id || req.body.community_id;
+
+    if (!communityId) {
