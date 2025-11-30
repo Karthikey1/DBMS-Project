@@ -57,3 +57,29 @@ const LoginForm = () => {
 
       <div className="form-group">
         <label htmlFor="password" className="form-label">
+          Password
+        </label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          className="form-input"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button 
+        type="submit" 
+        className="btn btn-primary btn-full"
+        disabled={loading}
+      >
+        {loading ? 'Signing In...' : 'Sign In'}
+      </button>
+    </form>
+  )
+}
+
+export default LoginForm

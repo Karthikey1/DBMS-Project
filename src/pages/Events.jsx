@@ -91,3 +91,67 @@ const Events = () => {
     switch (filter) {
       case 'upcoming':
         return eventDate >= today
+      case 'past':
+        return eventDate < today
+      default:
+        return true
+    }
+  })
+
+  if (loading) {
+    return <LoadingSpinner />
+  }
+
+  return (
+    <div className="events-page">
+      <div className="container">
+        <div className="page-header">
+          <h1>Community Events</h1>
+          <button 
+            className="btn btn-primary"
+            onClick={() => setShowCreateForm(true)}
+          >
+            Create Event
+          </button>
+        </div>
+
+        {/* Filter Tabs */}
+        <div className="filter-tabs">
+          <button 
+            className={`filter-tab ${filter === 'all' ? 'active' : ''}`}
+            onClick={() => setFilter('all')}
+          >
+            All Events
+          </button>
+          <button 
+            className={`filter-tab ${filter === 'upcoming' ? 'active' : ''}`}
+            onClick={() => setFilter('upcoming')}
+          >
+            Upcoming
+          </button>
+          <button 
+            className={`filter-tab ${filter === 'past' ? 'active' : ''}`}
+            onClick={() => setFilter('past')}
+          >
+            Past Events
+          </button>
+        </div>
+
+        {/* Events List */}
+        <div className="events-content">
+          <EventList events={filteredEvents} onDeleteEvent={handleDeleteEvent} onJoinEvent={handleJoinEvent} myEvents={myEvents} />
+        </div>
+
+        {/* Create Event Modal */}
+        {showCreateForm && (
+          <CreateEventForm
+            onClose={() => setShowCreateForm(false)}
+            onSubmit={handleCreateEvent}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default Events

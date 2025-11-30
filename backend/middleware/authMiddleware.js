@@ -136,3 +136,79 @@ export const checkCommunityRole = async (req, res, next) => {
     const communityId = req.params.id || req.body.community_id;
 
     if (!communityId) {
+      return res.status(400).json({ 
+        message: "Bad request",
+        error: "Community ID is required"
+      });
+    }
+
+    // Check if user is admin or moderator
+    const [membership] = await pool.query(
+      "SELECT role FROM members WHERE user_id = ? AND community_id = ?",
+      [userId, communityId]
+    );
+
+    if (membership.length === 0) {
+      return res.status(403).json({ 
+        message: "Forbidden",
+        error: "You are not a member of this community"
+      });
+    }
+
+    const role = membership[0].role;
+    if (role !== 'admin' && role !== 'moderator') {
+      return res.status(403).json({ 
+        message: "Forbidden",
+        error: "You do not have permission to perform this action. Admin or moderator role required."
+      });
+    }
+
+    req.userRole = role;
+    next();
+  } catch (err) {
+    console.error("Community role check error:", err);
+    res.status(500).json({ 
+      message: "Server error", 
+      error: err.message 
+    });
+  }
+};
+
+/**
+ * Check if user is member of a community
+ */
+export const checkCommunityMembership = async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const communityId = req.params.id || req.body.community_id;
+
+    if (!communityId) {
+      return res.status(400).json({ 
+        message: "Bad request",
+        error: "Community ID is required"
+      });
+    }
+
+    // Check if user is a member
+    const [membership] = await pool.query(
+      "SELECT role FROM members WHERE user_id = ? AND community_id = ?",
+      [userId, communityId]
+    );
+
+    if (membership.length === 0) {
+      return res.status(403).json({ 
+        message: "Forbidden",
+        error: "You must be a member of this community to perform this action"
+      });
+    }
+
+    req.userRole = membership[0].role;
+    next();
+  } catch (err) {
+    console.error("Community membership check error:", err);
+    res.status(500).json({ 
+      message: "Server error", 
+      error: err.message 
+    });
+  }
+};

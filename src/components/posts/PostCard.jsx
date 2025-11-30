@@ -57,3 +57,33 @@ const PostCard = ({ post, onDelete }) => {
               disabled={deleting}
             >
               {deleting ? 'Deleting...' : 'Delete'}
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="post-content">
+        <h3 className="post-title">{post.title}</h3>
+        <p className="post-text">
+          {contentPreview}
+          {post.content.length > 150 && (
+            <button 
+              className="text-link"
+              onClick={() => setIsExpanded(!isExpanded)}
+            >
+              {isExpanded ? ' Show less' : ' Show more'}
+            </button>
+          )}
+        </p>
+      </div>
+
+      <div className="post-footer">
+        <span className="post-community">
+          Posted in: {post.community_name || 'Unknown Community'}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+export default PostCard

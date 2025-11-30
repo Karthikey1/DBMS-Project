@@ -151,3 +151,6 @@ const RegisterForm = () => {
       </button>
     </form>
   )
+}
+
+export default RegisterForm

@@ -104,3 +104,35 @@ export const updateUser = async (req, res) => {
     const [updated] = await pool.query("SELECT * FROM user WHERE user_id = ?", [id]);
     const { password: _, ...userWithoutPassword } = updated[0];
     res.json(userWithoutPassword);
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+export const deleteUser = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const [result] = await pool.query("DELETE FROM user WHERE user_id = ?", [id]);
+    if (result.affectedRows === 0) return res.status(404).json({ message: "User not found" });
+    res.json({ message: "User deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};
+
+// --- THIS IS THE MISSING PART THAT FIXES YOUR 404 ---
+export const getJoinedEvents = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const query = `
+      SELECT e.* FROM event e 
+      JOIN event_participants ep ON e.event_id = ep.event_id 
+      WHERE ep.user_id = ?
+    `;
+    const [rows] = await pool.query(query, [id]);
+    res.json(rows);
+  } catch (err) {
+    console.error("Error fetching joined events:", err);
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+};

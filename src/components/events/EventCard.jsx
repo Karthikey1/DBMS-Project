@@ -60,3 +60,69 @@ const EventCard = ({ event, onDelete, onJoin, hasJoined = false }) => {
         alert(error.message || 'Failed to join event')
       } finally {
         setIsJoining(false)
+      }
+    }
+  }
+
+  return (
+    <div className={`event-card ${isPastEvent ? 'past-event' : ''}`}>
+      <div className="event-header">
+        <h3 className="event-title">{event.event_title}</h3>
+        {isPastEvent && <span className="past-badge">Past Event</span>}
+      </div>
+
+      <div className="event-details">
+        <div className="event-detail">
+          <strong>Date & Time:</strong>
+          <span>{eventDate.toLocaleDateString()} at {eventDate.toLocaleTimeString()}</span>
+        </div>
+        <div className="event-detail">
+          <strong>Location:</strong>
+          <span>{event.location}</span>
+        </div>
+        <div className="event-detail">
+          <strong>Organizer:</strong>
+          <span>{event.organizer_name || 'Unknown'}</span>
+        </div>
+      </div>
+
+      {event.event_description && (
+        <div className="event-description">
+          <p>{event.event_description}</p>
+        </div>
+      )}
+
+      <div className="event-footer">
+        <div className="event-community">
+          {event.community_name && `Posted in: ${event.community_name}`}
+        </div>
+        
+        <div className="event-actions">
+          {isAuthor && (
+            <button 
+              className="btn btn-danger btn-sm" 
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? 'Deleting...' : 'Delete'}
+            </button>
+          )}
+          {!isAuthor && !isPastEvent && !joined && (
+            <button 
+              className="btn btn-primary btn-sm" 
+              onClick={handleJoinClick}
+              disabled={isJoining}
+            >
+              {isJoining ? 'Joining...' : 'Join Event'}
+            </button>
+          )}
+          {!isAuthor && joined && !isPastEvent && (
+            <span className="joined-badge">Joined</span>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default EventCard
