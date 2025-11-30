@@ -87,3 +87,25 @@ const Profile = () => {
   if (!user) {
     return (
       <div className="container">
+        <div className="error-state">
+          <h2>Please log in to view your profile</h2>
+        </div>
+      </div>
+    )
+  }
+
+  if (!loading && !userData && error) {
+    return (
+      <div className="container">
+        <div className="error-state">
+          <h2>Error Loading Profile</h2>
+          <p>{error}</p>
+          <button className="btn btn-primary" onClick={loadUserData}>
+            Retry
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!userData && !loading) {
